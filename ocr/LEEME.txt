@@ -1,0 +1,3 @@
+Lector de etiquetas de VYTRA. Funciona en el dispositivo y solo se descarga al usarlo.
+tesseract.js 6.0.1 y tesseract.js-core 6.0.0, licencia Apache 2.0 (core-license.txt). Datos de español: tessdata best_int 4.0.0, licencia Apache 2.0.
+Los cuatro archivos coinciden, por SHA-256, con los publicados en npm (tesseract.js, tesseract.js-core y @tesseract.js-data/spa). Comprobado el 22 de diciembre de 2026.
