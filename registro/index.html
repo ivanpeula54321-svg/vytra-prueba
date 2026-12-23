@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="VYTRA" />
+    <meta name="description" content="Esculpe tu constancia, día a día." />
+    <link rel="apple-touch-icon" href="/vytra-prueba/registro/iconos/icono-180.png" />
+    <link rel="icon" type="image/png" href="/vytra-prueba/registro/iconos/icono-192.png" />
+    <title>VYTRA</title>
+    <style>html,body{background:#000}</style>
+    <script type="module" crossorigin src="/vytra-prueba/registro/app/index-COQNwHYA.js"></script>
+    <link rel="stylesheet" crossorigin href="/vytra-prueba/registro/app/index-U_-3cFtt.css">
+    <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="/vytra-prueba/registro/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // 0.7.2: si la app no llega a dibujarse, se muestra el error en vez de una pantalla negra. Los datos no se tocan.
+      (function () {
+        var last = ''
+        var shown = false
+        function empty() { var r = document.getElementById('root'); return !r || !r.firstElementChild }
+        function show(reason) {
+          if (shown || !empty()) return
+          shown = true
+          var d = document.createElement('div')
+          d.setAttribute('role', 'alert')
+          d.style.cssText = 'position:fixed;inset:0;z-index:99;overflow:auto;background:#000;color:#eceae5;font:17px/1.45 system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 40px) 24px 40px'
+          d.innerHTML = '<p style="font-size:24px;margin:0 0 12px">VYTRA no ha podido arrancar</p><p style="margin:0 0 12px">Tus datos siguen guardados en el móvil. Haz una captura de esta pantalla y envíala para corregirlo.</p><pre style="white-space:pre-wrap;word-break:break-word;color:#d7b575;font-size:13px;margin:0 0 20px"></pre><button type="button" style="min-height:52px;padding:0 24px;border:0;border-radius:30px;background:#eceae5;color:#0d0d0e;font-size:18px">Reintentar</button>'
+          d.querySelector('pre').textContent = reason + (last ? '\n\n' + last : '') + '\n\n' + navigator.userAgent
+          d.querySelector('button').onclick = function () { location.reload() }
+          document.body.appendChild(d)
+        }
+        function later() { setTimeout(function () { show('La app se ha detenido.') }, 1500) }
+        window.addEventListener('error', function (e) {
+          last = (e.message || 'Error') + ' (' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '') + ')\n' + ((e.error && e.error.stack) || '')
+          later()
+        })
+        window.addEventListener('unhandledrejection', function (e) {
+          var r = e.reason
+          last = 'Promesa: ' + String((r && (r.stack || r.message)) || r)
+          later()
+        })
+        setTimeout(function () { show('La app no se ha dibujado en 12 segundos.') }, 12000)
+      })()
+    </script>
+  </body>
+</html>
